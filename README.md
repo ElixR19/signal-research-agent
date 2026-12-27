@@ -55,18 +55,10 @@ logins, or connect to the internet: `demo/guard.py` blocks these for the whole p
 
 ## How it works
 
-```mermaid
-flowchart LR
-    A[Gemini writes<br/>12 ideas] --> B[Checks drop<br/>the broken ones]
-    B --> C[Plain rules rank<br/>and keep the best 5]
-    C --> D[BRAIN tests each<br/>signal alone]
-    D --> H[Promising ones get<br/>a new version]
-    H --> E[Daily profits show which<br/>signals fit together]
-    E --> F[BRAIN tests<br/>the best blends]
-    F --> G[A person checks<br/>and submits]
-    D -. what worked and what to explore .-> A
-    F -. estimate against real .-> E
-```
+![How a round works: Gemini writes 12 ideas, checks drop the broken ones, plain rules keep the best 5, and
+BRAIN tests each signal alone. Promising ones get a new version, daily profits show which signals fit
+together, BRAIN tests the best blends, and a person checks and submits. Results shape the next ideas and
+correct the estimates.](docs/images/how-it-works.svg)
 
 1. **Ideas.** Gemini gets field names, the hurdles and short lessons from earlier tests, never the
    formulas themselves. It answers with single, simple signals and the reason behind each.
