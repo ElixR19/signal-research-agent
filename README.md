@@ -162,7 +162,7 @@ All results are backtests on past data. Nothing here is investment advice, and t
 | `src/research_agent/replay.py`, `track_record.py` | looking back at rules and estimates |
 | `src/research_agent/ui/` | the dashboard: a FastAPI service and one page of plain HTML, CSS and JavaScript |
 | `src/research_agent/demo/` | the invented market and the guard around it |
-| `tests/` | 885 tests, with fake services and no network |
+| `tests/` | 890 tests, with fake services and no network |
 
 ## Development
 

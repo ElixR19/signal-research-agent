@@ -10,6 +10,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from research_agent.demo import app as demo
+from research_agent.demo import guard
 from research_agent.demo.guard import refused
 from research_agent.demo.world import BY_NAME, GHOST, KNOWLEDGE
 from research_agent.generate import DATASET_QUOTA
@@ -130,6 +131,22 @@ def test_the_guard(tmp_path, event, args, why):
 
     said = refused(event, tuple(fill(a) for a in args), tmp_path / "home")
     assert (said is None) if why is None else why in said
+
+
+@pytest.mark.parametrize(
+    ("mac", "path", "allowed"),
+    [
+        (True, "/private/tmp/copy/src/app.css", True),
+        (True, "/private/var/demo/private/results/alphas.db", True),  # the demo's own folder
+        (True, "/private/tmp/copy/private/results/alphas.db", False),
+        (True, "/private/results/alphas.db", False),
+        (False, "/private/tmp/copy/src/app.css", False),
+    ],
+)
+def test_the_guard_knows_the_system_folders_of_macos(monkeypatch, mac, path, allowed):
+    monkeypatch.setattr(guard, "MAC", mac)
+    said = refused("open", (path, "r", 0), Path(os.path.abspath("/var/demo")))
+    assert (said is None) if allowed else "private" in said
 
 
 SCRIPT = """
