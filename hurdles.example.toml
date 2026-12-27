@@ -1,0 +1,47 @@
+# Submission hurdles for USA, TOP3000 and delay 1, as BRAIN explained them in December 2026. They can
+# change, so compare them with its website.
+#
+# Copy to private/hurdles.toml and edit there (the CLI creates it from this file when it is
+# missing). private/ is gitignored, so your own targets never reach the repository.
+
+[hurdles]
+delay = 1
+
+sharpe_min = 1.25
+fitness_min = 1.0
+turnover_min = 0.01          # fraction: 1%
+turnover_max = 0.70          # fraction: 70% (hard limit)
+turnover_preferred = [0.15, 0.35]
+max_weight_max = 0.10        # largest single-stock weight must stay under 10%
+
+# Self-correlation must stay under this, unless the new alpha's Sharpe is at least
+# self_corr_sharpe_ratio x the Sharpe of the alpha it correlates with.
+self_correlation_max = 0.70
+self_corr_sharpe_ratio = 1.10
+
+# Sub-universe test: sub_sharpe >= coef * sqrt(sub_universe_size / universe_size) * sharpe
+sub_universe_coef = 0.75
+sub_universe_size = 1000
+universe_size = 3000
+
+[repair]
+max_version = 5              # stop a lineage at v5
+max_same_fail = 3            # stop when the same hurdle fails this many times in a row
+reverse_sharpe = -0.5        # Sharpe at or below this: suggest the sign-reversed alpha first
+drop_sharpe = 0.3            # Sharpe between -0.3 and +0.3: no edge, drop the idea
+blend_min_coverage = 0.60     # blends: leave out a signal holding under 60% of the widest one's stocks
+# blends: at least this is taken off an estimated sub-universe Sharpe, and more when the blends you
+# really ran came out further below their estimates. What is left must still clear the hurdle.
+blend_sub_universe_discount = 0.10
+# blends: at least this is also taken off the estimated Sharpe when a part leans towards the most
+# traded stocks, rank(x) * rank(adv20). Such blends came out much lower than estimated.
+blend_tilted_discount = 0.40
+
+[rounds]
+# true: the next round asks for more of the kinds of data and forms that added something so far, and
+# keeps 4 of 12 ideas for what was tried least. false: equal shares, whatever the results were.
+adjust_plan = true
+# Data is closed after 3 dead ideas. A theme with a new reason may get one test on it all the same,
+# ever, and one a round at most, in place of an idea that explores. Write its name as in the list of
+# themes, and the one expression that is tested.
+# one_tests = [["Name of the theme", "group_neutralize(rank(ts_mean(a_field, 60)), subindustry)"]]

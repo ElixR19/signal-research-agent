@@ -1,0 +1,21 @@
+# Limits for the BRAIN connection. Copy to private/brain.toml to change them.
+#
+# These values can only be made STRICTER: anything past a ceiling is pulled back to it
+# (at most 50 simulations a day, polling no faster than every 5 s, 3 retries, and always
+# one simulation at a time). Submitting alphas is not possible from this tool at all.
+
+[brain]
+daily_cap = 50                 # simulations per UTC day (failed ones count too)
+poll_seconds = 5               # minimum wait between progress checks (Retry-After wins if longer)
+max_retries = 3                # per request, on 429 / 5xx / network errors
+max_consecutive_errors = 3     # a round or the panel queue stops after this many failed runs
+simulation_timeout_minutes = 45
+backoff_seconds = 10           # first wait after a 429 / 5xx; doubles each retry (max 300)
+fetch_yearly = true            # one extra GET per simulation (yearly Sharpe table)
+fetch_self_correlation = true  # one extra GET (polled) per simulation
+
+# Data your BRAIN account cannot use (it differs per account, and access can change).
+# Look in the website's Data section, then list what is missing. The names here are made up.
+[data]
+unavailable_prefixes = []      # e.g. ["xyz1_"]: lint error E015, never sent to BRAIN
+unavailable_datasets = []      # e.g. ["xyz1"]: the same for every field your notes list under it

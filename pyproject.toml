@@ -1,0 +1,51 @@
+[project]
+name = "signal-research-agent"
+version = "0.1.0"
+description = "A research agent that writes, checks, tests and combines formula ideas for stock returns."
+readme = "README.md"
+license-files = ["LICENSE"]
+classifiers = ["Private :: Do Not Upload"]
+authors = [{ name = "Aditya Pronoy Roy" }]
+requires-python = ">=3.12"
+dependencies = [
+    "httpx>=0.29.0",
+    "keyring>=25.7.0",
+    "lark>=1.3.1",
+    "pydantic>=2.14.4",
+    "python-dotenv>=1.2.4",
+    "sqlmodel>=0.0.51",
+    "typer>=0.29.5",
+    "tzdata>=2026.6",
+]
+
+[project.scripts]
+research-agent = "research_agent.cli:app"
+
+[project.optional-dependencies]
+ui = [
+    "fastapi>=0.168.3",
+    "uvicorn>=0.58.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "research_agent"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[dependency-groups]
+dev = [
+    "fastapi>=0.168.3",
+    "pytest>=9.2.0",
+    "respx>=0.23.1",
+    "ruff>=0.17.8",
+    "uvicorn>=0.58.0",
+]

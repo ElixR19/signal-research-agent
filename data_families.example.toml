@@ -1,0 +1,17 @@
+# Copy to private/data_families.toml and fill in your own fields.
+#
+# Fields that are close relatives: for "stay away from the data of my submitted alphas" they count
+# as the same data. One line per family: a name, then field names; * stands for any text.
+# An idea using a relative in the same way as a submitted alpha is dropped; used in another way
+# it only gets a warning.
+#
+# used_up_yields: families whose amount over a share price or market value your best alphas already
+# use. New ideas and blend suggestions leave such signals out; a switch on the page allows them.
+used_up_yields = ["made-up example"]
+
+# same_measure: families whose fields all hold one measure, over other windows or in another format.
+# A round tests at most one of them, and never the same one twice in the same form.
+same_measure = []
+
+[families]
+"made-up example" = ["example_total_*", "example_forecast_*"]

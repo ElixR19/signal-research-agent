@@ -1,0 +1,18 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+*.env
+credentials*
+# code only: the login itself lives in the OS credential store
+!src/research_agent/brain/credentials.py
+!.env.example
+private/
+data/
+*.db
+*.sqlite
+*.docx
+*.pdf
+.pytest_cache/
+.ruff_cache/
